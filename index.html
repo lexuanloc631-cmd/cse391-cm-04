@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMart — Dynamic Catalog & Form (Lab 4)</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+        header, nav, main, footer { margin-bottom: 20px; }
+        ul { list-style-type: square; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <!-- LANDMARK: HEADER -->
+    <header>
+        <h1 data-testid="cm-brand">CampusMart</h1>
+    </header>
+
+    <!-- LANDMARK: NAVIGATION -->
+    <nav data-testid="cm-nav" aria-label="Menu chinh">
+        <ul>
+            <li><a href="#">Trang chu</a></li>
+            <li><a href="#products">San pham</a></li>
+            <li><a href="#subscribe">Dang ky</a></li>
+            <li><a href="#about">Gioi thieu</a></li>
+        </ul>
+    </nav>
+
+    <!-- LANDMARK: MAIN CONTENT -->
+    <main>
+        <!-- Section danh mục -->
+        <section id="categories">
+            <h2>Danh muc san pham</h2>
+            <p>💡 <em>Mẹo: Click vào danh mục bên dưới để lọc sản phẩm nhanh!</em></p>
+            <ul data-testid="cm-category-list" style="cursor: pointer;" id="category-list">
+                <li data-category="all" style="font-weight: bold; color: blue; margin-bottom: 5px;">[Tat ca san pham]</li>
+                <li data-category="Ban phim">Ban phim</li>
+                <li data-category="Chuot">Chuot</li>
+                <li data-category="Man hinh">Man hinh</li>
+            </ul>
+        </section>
+
+        <!-- Section bảng sản phẩm CORE_8 -->
+        <section id="products">
+            <h2>Catalog San pham</h2>
+            <table data-testid="cm-product-table" border="1" style="border-collapse: collapse; width: 100%;">
+                <caption>Danh sach san pham CORE</caption>
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Hinh anh</th>
+                        <th>Ten</th>
+                        <th>Danh muc</th>
+                        <th>Gia</th>
+                        <th>So luong</th>
+                    </tr>
+                </thead>
+                <tbody id="product-tbody">
+                    <tr data-testid="cm-product-row" data-sku="KB-01" data-cat="Ban phim">
+                        <td>KB-01</td>
+                        <td>
+                            <figure>
+                                <img src="https://placehold.co" alt="Ban phim Keychron K2 co" width="120" height="80" />
+                                <figcaption>KB-01</figcaption>
+                            </figure>
+                        </td>
+                        <td>Keychron K2</td>
+                        <td>Ban phim</td>
+                        <td align="right" class="prod-price">1890000</td>
+                        <td align="right" class="prod-qty">3</td>
+                    </tr>
+                    <tr data-testid="cm-product-row" data-sku="KB-02" data-cat="Ban phim">
+                        <td>KB-02</td>
+                        <td>
+                            <figure>
+                                <img src="https://placehold.co" alt="Ban phim Akko 3087 co" width="120" height="80" />
+                                <figcaption>KB-02</figcaption>
+                            </figure>
+                        </td>
+                        <td>Akko 3087</td>
+                        <td>Ban phim</td>
+                        <td align="right" class="prod-price">1290000</td>
+                        <td align="right" class="prod-qty">5</td>
+                    </tr>
+                    <tr data-testid="cm-product-row" data-sku="MS-01" data-cat="Chuot">
+                        <td>MS-01</td>
+                        <td>
+                            <figure>
+                                <img src="https://placehold.co" alt="Chuot Logitech M331 khong day" width="120" height="80" />
+                                <figcaption>MS-01</figcaption>
+                            </figure>
+                        </td>
+                        <td>Logitech M331</td>
+                        <td>Chuot</td>
+                        <td align="right" class="prod-price">290000</td>
+                        <td align="right" class="prod-qty">10</td>
+                    </tr>
+                    <tr data-testid="cm-product-row" data-sku="MS-02" data-cat="Chuot">
+                        <td>MS-02</td>
+                        <td>
+                            <figure>
+                                <img src="https://placehold.co" alt="Chuot Razer Viper gaming" width="120" height="80" />
+                                <figcaption>MS-02</figcaption>
+                            </figure>
+                        </td>
+                        <td>Razer Viper</td>
+                        <td>Chuot</td>
+                        <td align="right" class="prod-price">990000</td>
+                        <td align="right" class="prod-qty">4</td>
+                    </tr>
+                    <tr data-testid="cm-product-row" data-sku="KB-03" data-cat="Ban phim">
+                        <td>KB-03</td>
+                        <td>
+                            <figure>
+                                <img src="https://placehold.co" alt="Ban phim Leopold FC660M cao cap" width="120" height="80" />
+                                <figcaption>KB-03</figcaption>
+                            </figure>
+                        </td>
+                        <td>Leopold FC660M</td>
+                        <td>Ban phim</td>
+                        <td align="right" class="prod-price">2750000</td>
+                        <td align="right" class="prod-qty">2</td>
+                    </tr>
+                    <tr data-testid="cm-product-row" data-sku="MS-03" data-cat="Chuot">
+                        <td>MS-03</td>
+                        <td>
+                            <figure>
+                                <img src="https://placehold.co" alt="Chuot Xiaomi Silent van phong" width="120" height="80" />
+                                <figcaption>MS-03</figcaption>
+                            </figure>
+                        </td>
+                        <td>Xiaomi Silent</td>
+                        <td>Chuot</td>
+                        <td align="right" class="prod-price">250000</td>
+                        <td align="right" class="prod-qty">8</td>
+                    </tr>
+                    <tr data-testid="cm-product-row" data-sku="MN-01" data-cat="Man hinh">
+                        <td>MN-01</td>
+                        <td>
+                            <figure>
+                                <img src="https://placehold.co" alt="Man hinh Dell 24 inch do phan gia cao" width="120" height="80" />
+                                <figcaption>MN-01</figcaption>
+                            </figure>
+                        </td>
+                        <td>Dell 24 inch</td>
+                        <td>Man hinh</td>
+                        <td align="right" class="prod-price">3200000</td>
+                        <td align="right" class="prod-qty">2</td>
+                    </tr>
+                    <tr data-testid="cm-product-row" data-sku="MN-02" data-cat="Man hinh">
+                        <td>MN-02</td>
+                        <td>
+                            <figure>
+                                <img src="https://placehold.co" alt="Man hinh LG UltraFine do hoa" width="120" height="80" />
+                                <figcaption>MN-02</figcaption>
+                            </figure>
+                        </td>
+                        <td>LG UltraFine</td>
+                        <td>Man hinh</td>
+                        <td align="right" class="prod-price">8500000</td>
+                        <td align="right" class="prod-qty">1</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Thông tin tổng kho động -->
+            <div style="margin-top: 15px;">
+                <p data-testid="cm-inventory-total">Tong gia tri kho = <span id="total-value">0</span> VNĐ</p>
+                <p>So san pham dang hien thi = <span id="total-count">0</span></p>
+            </div>
+        </section>
+
+        <!-- Form Đăng ký nhận tin -->
+        <section id="subscribe">
+            <h2>Dang ky nhan ban tin</h2>
+            <form data-testid="cm-subscribe-form" id="subscribe-form">
+                <div style="margin-bottom: 10px;">
+                    <label for="user-email">Email của bạn:</label>
+                    <input type="email" id="user-email" name="email" required placeholder="example@domain.com" style="padding: 5px; width: 250px;">
+                </div>
+                <button type="submit" style="padding: 5px 15px; cursor: pointer;">Dang ky</button>
+            </form>
+        </section>
+
+        <!-- Section Giới thiệu -->
+        <section id="about">
+            <h2>Gioi thieu</h2>
+            <p>CampusMart la he thong quan ly và cung cap thiet bi cong nghe tien ich danh cho sinh vien.</p>
+        </section>
+    </main>
+
+    <!-- LANDMARK: FOOTER -->
+    <footer>
+        <p>&copy; 2026 CampusMart. All rights reserved.</p>
+    </footer>
+
+    <!-- LOGIC SCRIPT (NÂNG CẤP LAB 4) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const productRows = document.querySelectorAll('[data-testid="cm-product-row"]');
+            const totalValueSpan = document.getElementById("total-value");
+            const totalCountSpan = document.getElementById("total-count");
+            const categoryList = document.getElementById("category-list");
+            const subscribeForm = document.getElementById("subscribe-form");
+
+            // Hàm cập nhật thống kê số lượng và tổng giá trị kho động
+            function updateDashboard() {
+                let totalValue = 0;
+                let visibleCount = 0;
+
